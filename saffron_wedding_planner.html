@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Saffron | Luxury Indian Wedding Planner</title>
+    
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,600&family=Montserrat:wght@200;300;400;500;600&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        ivory: '#FAF9F6',
+                        champagne: '#C5A880', /* Soft gold */
+                        'champagne-dark': '#B2936C',
+                        'champagne-light': '#F4EFE6',
+                        beige: '#F5EFEB',
+                        charcoal: '#1A1817',
+                        'charcoal-light': '#2C2A28',
+                    },
+                    fontFamily: {
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                        sans: ['Lato', 'sans-serif'],
+                        display: ['Montserrat', 'sans-serif'],
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'float': 'float 6s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px)' },
+                            '50%': { transform: 'translateY(-10px)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom CSS for luxury visual effects -->
+    <style>
+        body {
+            background-color: #FAF9F6; /* ivory */
+            color: #1A1817; /* charcoal */
+            cursor: none; /* Hide default cursor on desktop */
+        }
+        
+        @media (max-width: 1024px) {
+            body {
+                cursor: auto;
+            }
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1817;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #C5A880;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #B2936C;
+        }
+
+        /* Ambient music wave bars */
+        .music-wave span {
+            display: inline-block;
+            width: 3px;
+            height: 10px;
+            background-color: #C5A880;
+            margin-right: 2px;
+            transform-origin: bottom;
+            transition: height 0.2s ease;
+        }
+
+        .music-wave.playing span {
+            animation: bounce-wave 1.2s ease-in-out infinite alternate;
+        }
+
+        .music-wave.playing span:nth-child(2) { animation-delay: 0.2s; }
+        .music-wave.playing span:nth-child(3) { animation-delay: 0.4s; }
+        .music-wave.playing span:nth-child(4) { animation-delay: 0.1s; }
+
+        @keyframes bounce-wave {
+            0% { transform: scaleY(0.3); }
+            100% { transform: scaleY(1.8); }
+        }
+
+        /* Custom Cursor dragging lag */
+        #custom-cursor {
+            transition: width 0.3s ease, height 0.3s ease, background-color 0.3s ease, border-color 0.3s ease;
+            will-change: transform;
+        }
+
+        /* Scroll reveal system */
+        .reveal {
+            opacity: 0;
+            transform: translateY(40px);
+            transition: opacity 1.2s cubic-bezier(0.25, 1, 0.5, 1), transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .reveal-delay-1 { transition-delay: 0.15s; }
+        .reveal-delay-2 { transition-delay: 0.3s; }
+        .reveal-delay-3 { transition-delay: 0.45s; }
+
+        /* Minimal input focus */
+        .input-minimal {
+            background: transparent;
+            border: none;
+            border-bottom: 1px solid rgba(197, 168, 128, 0.4);
+            border-radius: 0;
+            padding: 12px 0;
+            color: #1A1817;
+            font-family: 'Lato', sans-serif;
+            width: 100%;
+            transition: all 0.4s ease;
+        }
+        
+        .input-minimal:focus {
+            outline: none;
+            border-bottom-color: #1A1817;
+            padding-left: 8px;
+        }
+
+        .input-dark {
+            color: #FAF9F6;
+            border-bottom-color: rgba(197, 168, 128, 0.3);
+        }
+        .input-dark:focus {
+            border-bottom-color: #C5A880;
+        }
+
+        /* Image hover zoom */
+        .img-zoom-container {
+            overflow: hidden;
+            position: relative;
+        }
+        .img-zoom {
+            transition: transform 1.2s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+        .img-zoom-container:hover .img-zoom {
+            transform: scale(1.08);
+        }
+
+        /* Floating music icon pulsing ring */
+        .pulse-ring {
+            box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.7);
+            animation: pulse-ring 2s infinite;
+        }
+        @keyframes pulse-ring {
+            0% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0.7); }
+            70% { box-shadow: 0 0 0 10px rgba(197, 168, 128, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(197, 168, 128, 0); }
+        }
+
+        /* Glassmorphism card overlay */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.75);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.5);
+        }
+        .glass-card-dark {
+            background: rgba(26, 24, 23, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(197, 168, 128, 0.15);
+        }
+
+        /* Hero Crossfade Slideshow */
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transition: opacity 1.5s ease-in-out;
+            z-index: 0;
+        }
+        .hero-slide.active {
+            opacity: 1;
+        }
+
+        /* Selection styling */
+        ::selection {
+            background-color: #C5A880;
+            color: #1A1817;
+        }
+    </style>
+</head>
+<body class="font-sans antialiased overflow-x-hidden">
+
+    <!-- Custom Cursor (Desktop only) -->
+    <div id="custom-cursor" class="hidden lg:block fixed w-8 h-8 rounded-full border border-champagne pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"></div>
+    <div id="custom-cursor-dot" class="hidden lg:block fixed w-1.5 h-1.5 bg-champagne rounded-full pointer-events-none z-[9999] -translate-x-1/2 -translate-y-1/2"></div>
+
+    <!-- Navigation -->
+    <nav id="navbar" class="fixed w-full z-50 transition-all duration-500 bg-ivory/80 backdrop-blur-md border-b border-champagne/10 py-5">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex justify-between items-center">
+            
+            <!-- Logo -->
+            <a href="#" class="font-serif text-3xl md:text-4xl tracking-widest text-charcoal flex flex-col items-center leading-none select-none">
+                <span class="uppercase tracking-[0.25em] font-light">Saffron</span>
+                <span class="text-[0.38em] tracking-[0.35em] font-display text-champagne mt-2 uppercase font-medium">Wedding Planner</span>
+            </a>
+
+            <!-- Desktop Menu -->
+            <div class="hidden md:flex space-x-10 items-center font-display text-[11px] uppercase tracking-[0.25em] text-charcoal-light font-medium">
+                <a href="#about" class="hover:text-champagne transition-colors duration-300 relative py-1 group">
+                    Philosophy
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-champagne transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#services" class="hover:text-champagne transition-colors duration-300 relative py-1 group">
+                    Services
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-champagne transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#gallery" class="hover:text-champagne transition-colors duration-300 relative py-1 group">
+                    Portfolio
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-champagne transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#estimator" class="hover:text-champagne transition-colors duration-300 relative py-1 group">
+                    Estimator
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-champagne transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#testimonials" class="hover:text-champagne transition-colors duration-300 relative py-1 group">
+                    Journal
+                    <span class="absolute bottom-0 left-0 w-0 h-px bg-champagne transition-all duration-300 group-hover:w-full"></span>
+                </a>
+                <a href="#contact" class="px-6 py-2.5 border border-champagne text-champagne hover:bg-champagne hover:text-charcoal transition-all duration-500 font-semibold tracking-[0.25em]">Inquire</a>
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-btn" class="md:hidden text-charcoal hover:text-champagne transition-colors duration-300 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+        </div>
+
+        <!-- Mobile Menu Overlay -->
+        <div id="mobile-menu" class="fixed inset-0 bg-charcoal/95 backdrop-blur-xl z-40 transform translate-x-full transition-transform duration-700 ease-in-out flex flex-col justify-center items-center h-screen">
+            <button id="close-menu-btn" class="absolute top-8 right-8 text-ivory text-2xl hover:text-champagne transition-colors">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="flex flex-col space-y-8 text-center font-serif text-3xl text-ivory">
+                <a href="#about" class="mobile-link hover:text-champagne transition-colors tracking-widest">Philosophy</a>
+                <a href="#services" class="mobile-link hover:text-champagne transition-colors tracking-widest">Services</a>
+                <a href="#gallery" class="mobile-link hover:text-champagne transition-colors tracking-widest">Portfolio</a>
+                <a href="#estimator" class="mobile-link hover:text-champagne transition-colors tracking-widest">Cost Estimator</a>
+                <a href="#testimonials" class="mobile-link hover:text-champagne transition-colors tracking-widest">Journal</a>
+                <a href="#contact" class="mobile-link text-champagne mt-4 font-sans text-xl uppercase tracking-[0.2em] font-semibold border-b border-champagne pb-2">Inquire Now</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-screen w-full flex items-center justify-center overflow-hidden">
+        <!-- Hero Slideshow -->
+        <div class="absolute inset-0 z-0">
+            <div class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=2070&auto=format&fit=crop" alt="Cinematic Mandap" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1607190074257-dd4b7af0309f?q=80&w=2070&auto=format&fit=crop" alt="Royal Palace Wedding Setup" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1610030469983-98e550d6193c?q=80&w=2070&auto=format&fit=crop" alt="Spectacular Entry Ceremony" class="w-full h-full object-cover object-center" />
+            </div>
+            <div class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1595777457583-95e059d581b8?q=80&w=2070&auto=format&fit=crop" alt="Elegant Floral Details" class="w-full h-full object-cover object-center" />
+            </div>
+            <!-- Soft dark/warm gradient overlay for text legibility and cinematic feel -->
+            <div class="absolute inset-0 bg-gradient-to-b from-black/55 via-black/30 to-black/70"></div>
+        </div>
+
+        <!-- Floating Side Text -->
+        <div class="hidden lg:flex absolute left-8 top-1/2 -translate-y-1/2 flex-col items-center space-y-8 z-10 text-[9px] text-ivory/40 tracking-[0.4em] uppercase font-display [writing-mode:vertical-lr]">
+            <span>Mumbai</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span>Rajasthan</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span>Bali</span>
+            <span class="w-1.5 h-1.5 rounded-full bg-champagne"></span>
+            <span>London</span>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="relative z-10 text-center px-6 max-w-4xl mx-auto flex flex-col items-center select-none">
+            <span class="text-champagne font-display tracking-[0.4em] uppercase text-xs md:text-sm mb-6 reveal font-semibold">Curating Heritage Luxury</span>
+            <h1 class="font-serif text-5xl md:text-7xl lg:text-[6.5rem] text-ivory leading-[1.1] mb-8 reveal reveal-delay-1 drop-shadow-md">
+                Timeless Love,<br> <span class="italic text-champagne-light font-light">Flawlessly Composed</span>
+            </h1>
+            <p class="text-ivory/85 font-sans text-base md:text-lg font-light mb-12 max-w-2xl reveal reveal-delay-2 leading-relaxed">
+                Bespoke luxury wedding planning across India & globally. We weave your sacred traditions into a cinematic, meticulously detailed celebration.
+            </p>
+            <a href="#contact" class="reveal reveal-delay-3 group relative inline-flex items-center justify-center px-9 py-4 border border-champagne text-ivory overflow-hidden transition-all duration-500 hover:border-transparent">
+                <span class="absolute inset-0 w-full h-full bg-champagne transition-all duration-500 ease-out transform scale-x-0 group-hover:scale-x-100 origin-left"></span>
+                <span class="relative uppercase tracking-[0.25em] text-xs font-display z-10 group-hover:text-charcoal transition-colors duration-300 font-semibold">Plan Your Celebration</span>
+            </a>
+        </div>
+        
+        <!-- Scroll indicator -->
+        <div class="absolute bottom-12 left-1/2 transform -translate-x-1/2 z-10">
+            <a href="#about" class="text-ivory/60 hover:text-champagne transition-colors duration-300 animate-float flex flex-col items-center text-[10px] uppercase tracking-[0.3em] font-display">
+                <span class="mb-2">Discover</span>
+                <i class="fas fa-chevron-down text-sm"></i>
+            </a>
+        </div>
+    </header>
+
+    <!-- About Section -->
+    <section id="about" class="py-24 lg:py-36 bg-ivory">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-20 items-center">
+                
+                <!-- Text Content -->
+                <div class="order-2 lg:order-1 reveal">
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-12 h-px bg-champagne"></div>
+                        <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-semibold">Our Philosophy</span>
+                    </div>
+                    <h2 class="font-serif text-4xl lg:text-5xl text-charcoal mb-8 leading-tight font-medium">
+                        We do not simply coordinate events, <br><span class="italic text-champagne font-light">we choreograph emotion.</span>
+                    </h2>
+                    <div class="font-sans text-charcoal-light/75 space-y-6 text-base font-light leading-relaxed">
+                        <p>
+                            At Saffron, we believe that true luxury lies in absolute customisation. It is found in the meticulous drape of handwoven linens, the bespoke fragrance of fresh jasmine trailing through a custom mandap, and the invisible orchestration that allows you to remain entirely present as a guest in your own story.
+                        </p>
+                        <p>
+                            Rooted in the complex majesty of heritage rituals but shaped with a clean, contemporary aesthetic, our commissions are strictly limited each year. This guarantees our clients an unfiltered concentration of our attention, taste, and organizational precision.
+                        </p>
+                    </div>
+                    
+                    <!-- Signature -->
+                    <div class="mt-12 pt-10 border-t border-champagne/20 flex items-center space-x-6">
+                        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/c/cd/Signature_of_John_Hancock.svg/1200px-Signature_of_John_Hancock.svg.png" alt="Founder Signature" class="h-12 opacity-65 filter sepia contrast-75 mix-blend-multiply">
+                        <div>
+                            <p class="font-display text-[10px] tracking-[0.2em] text-charcoal font-semibold uppercase">Garv Singhania</p>
+                            <p class="font-sans text-xs text-charcoal-light/50">Founder & Creative Director</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Image Grid -->
+                <div class="order-1 lg:order-2 grid grid-cols-2 gap-6 reveal reveal-delay-1">
+                    <div class="space-y-6">
+                        <div class="img-zoom-container shadow-md">
+                            <img src="https://images.unsplash.com/photo-1605809497042-6320a4bcf3c9?q=80&w=800&auto=format&fit=crop" alt="Exquisite Floral Decor" class="w-full h-64 object-cover img-zoom">
+                        </div>
+                        <div class="img-zoom-container shadow-md">
+                            <img src="https://images.unsplash.com/photo-1546193430-c2d207739ed7?q=80&w=800&auto=format&fit=crop" alt="Traditional Jewellery Detail" class="w-full h-80 object-cover img-zoom">
+                        </div>
+                    </div>
+                    <div class="space-y-6 pt-12">
+                        <div class="img-zoom-container shadow-md">
+                            <img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?q=80&w=800&auto=format&fit=crop" alt="Elegant Palace Couple" class="w-full h-[32rem] object-cover img-zoom">
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services" class="py-24 lg:py-36 bg-beige relative">
+        <!-- Subtle Vector Mandala Background Pattern -->
+        <div class="absolute inset-0 opacity-[0.03] pointer-events-none" style="background-image: url('data:image/svg+xml,%3Csvg width=\'60\' height=\'60\' viewBox=\'0 0 60 60\' xmlns=\'http://www.w3.org/2000/svg\'%3E%3Cpath d=\'M54 48c-2 0-3 1-4 2v4c0 2-1 3-2 4h-4c-1 0-2 1-2 2v2H36v-2c0-1-1-2-2-2h-4c-1 0-2-1-2-2v-4c-1-1-2-2-4-2H12c-2 0-3-1-3-2v-4c0-1-1-2-2-2H5c-1 0-2-1-2-2V36h2c1 0 2-1 2-2v-4c0-1 1-2 2-2h4c2 0 3-1 4-2v-4c0-2 1-3 2-4h4c1 0 2-1 2-2V0h12v2c0 1 1 2 2 2h4c1 0 2 1 2 2v4c1 1 2 2 4 2h12c2 0 3 1 3 2v4c0 1 1 2 2 2h2v12h-2c-1 0-2 1-2 2v4c0 1-1 2-2 2h-4c-2 0-3 1-4 2v4c0 2-1 3-2 4h-4c-1 0-2 1-2 2v2H36v-2c0-1-1-2-2-2h-4c-1 0-2-1-2-2v-4c-1-1-2-2-4-2H12c-2 0-3-1-3-2v-4c0-1-1-2-2-2H5c-1 0-2-1-2-2V36h2c1 0 2-1 2-2\' fill=\'%23c5a880\' fill-rule=\'evenodd\'/%3E%3C/svg%3E');"></div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 relative z-10">
+            <div class="text-center mb-20 reveal">
+                <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-semibold block mb-4">Curated Offerings</span>
+                <h2 class="font-serif text-4xl lg:text-5xl text-charcoal font-medium">Bespoke Architectural Services</h2>
+            </div>
+
+            <!-- Primary Service Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 mb-24">
+                <!-- Service 1 -->
+                <div class="glass-card p-10 lg:p-12 border border-champagne/10 hover:border-champagne/50 hover:shadow-xl transition-all duration-700 group reveal flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-champagne mb-8 text-3xl group-hover:scale-110 transition-transform duration-500 origin-left">
+                            <i class="fa-solid fa-ring"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-charcoal mb-4 font-medium">Full Service Execution</h3>
+                        <p class="font-sans text-charcoal-light/70 font-light leading-relaxed mb-8 text-sm">
+                            A comprehensive, worry-free partnership from the initial mood board to the final guest checkout. We manage complex multi-day logistics, guest concierge, styling, vendor selections, and budgeting.
+                        </p>
+                    </div>
+                    <a href="#contact" class="text-[10px] uppercase tracking-[0.25em] font-display text-champagne group-hover:text-charcoal transition-colors border-b border-champagne/30 pb-1.5 inline-self-start font-semibold">Inquire Scope</a>
+                </div>
+
+                <!-- Service 2 -->
+                <div class="glass-card p-10 lg:p-12 border border-champagne/10 hover:border-champagne/50 hover:shadow-xl transition-all duration-700 group reveal reveal-delay-1 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-champagne mb-8 text-3xl group-hover:scale-110 transition-transform duration-500 origin-left">
+                            <i class="fa-solid fa-palette"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-charcoal mb-4 font-medium">Design & Spatial Styling</h3>
+                        <p class="font-sans text-charcoal-light/70 font-light leading-relaxed mb-8 text-sm">
+                            For couples who possess organizational structures but require an elevated visual layout. We build spatial architecture, lighting maps, floral structures, and bespoke stage backdrops.
+                        </p>
+                    </div>
+                    <a href="#contact" class="text-[10px] uppercase tracking-[0.25em] font-display text-champagne group-hover:text-charcoal transition-colors border-b border-champagne/30 pb-1.5 inline-self-start font-semibold">Inquire Scope</a>
+                </div>
+
+                <!-- Service 3 -->
+                <div class="glass-card p-10 lg:p-12 border border-champagne/10 hover:border-champagne/50 hover:shadow-xl transition-all duration-700 group reveal reveal-delay-2 flex flex-col justify-between h-full">
+                    <div>
+                        <div class="text-champagne mb-8 text-3xl group-hover:scale-110 transition-transform duration-500 origin-left">
+                            <i class="fa-solid fa-plane-departure"></i>
+                        </div>
+                        <h3 class="font-serif text-2xl text-charcoal mb-4 font-medium">Destination Masterclass</h3>
+                        <p class="font-sans text-charcoal-light/70 font-light leading-relaxed mb-8 text-sm">
+                            Whether at a palace in Udaipur, a beach estate in Koh Samui, or a castle in Italy. We coordinate global guest travel logistics, local custom compliance, hospitality, and destination-specific vendor structures.
+                        </p>
+                    </div>
+                    <a href="#contact" class="text-[10px] uppercase tracking-[0.25em] font-display text-champagne group-hover:text-charcoal transition-colors border-b border-champagne/30 pb-1.5 inline-self-start font-semibold">Inquire Scope</a>
+                </div>
+            </div>
+
+            <!-- Interactive Specialty Offerings Tabs -->
+            <div class="reveal">
+                <div class="text-center mb-12">
+                    <span class="uppercase font-display tracking-[0.2em] text-champagne text-[10px] font-semibold block mb-2">Extended Capabilities</span>
+                    <h3 class="font-serif text-3xl text-charcoal">Signature Orchestrations</h3>
+                </div>
+
+                <div class="glass-card border border-champagne/15 rounded-sm p-6 lg:p-12 flex flex-col lg:flex-row gap-12 items-center">
+                    <!-- Tabs Buttons -->
+                    <div class="w-full lg:w-1/3 flex flex-col space-y-3 font-display text-xs uppercase tracking-widest">
+                        <button class="orchestrations-tab text-left px-5 py-4 border-l-2 border-champagne text-charcoal bg-champagne-light/50 transition-all font-semibold" data-target="tab-decor">
+                            <i class="fa-solid fa-hotel mr-3 text-champagne"></i> Decoration & Themes
+                        </button>
+                        <button class="orchestrations-tab text-left px-5 py-4 border-l-2 border-transparent text-charcoal/60 hover:text-charcoal transition-all font-semibold" data-target="tab-catering">
+                            <i class="fa-solid fa-utensils mr-3 text-champagne"></i> Royal Catering Curation
+                        </button>
+                        <button class="orchestrations-tab text-left px-5 py-4 border-l-2 border-transparent text-charcoal/60 hover:text-charcoal transition-all font-semibold" data-target="tab-cinema">
+                            <i class="fa-solid fa-video mr-3 text-champagne"></i> Fine Art Cinema & Stills
+                        </button>
+                        <button class="orchestrations-tab text-left px-5 py-4 border-l-2 border-transparent text-charcoal/60 hover:text-charcoal transition-all font-semibold" data-target="tab-entry">
+                            <i class="fa-solid fa-wand-magic-sparkles mr-3 text-champagne"></i> Grand Bridal & Groom Entry
+                        </button>
+                        <button class="orchestrations-tab text-left px-5 py-4 border-l-2 border-transparent text-charcoal/60 hover:text-charcoal transition-all font-semibold" data-target="tab-ent">
+                            <i class="fa-solid fa-music mr-3 text-champagne"></i> Artist & Entertainment Curation
+                        </button>
+                    </div>
+
+                    <!-- Tabs Contents -->
+                    <div class="w-full lg:w-2/3">
+                        <!-- Tab: Decor -->
+                        <div id="tab-decor" class="orchestration-content flex flex-col md:flex-row gap-8 items-center transition-opacity duration-500">
+                            <div class="w-full md:w-1/2 space-y-4">
+                                <h4 class="font-serif text-2xl text-charcoal">Sculpting Ethereal Spaces</h4>
+                                <p class="text-sm font-sans text-charcoal-light/75 leading-relaxed font-light">
+                                    We conceptualise spatial designs from the ground up. Combining traditional marigold canopies, architectural metal frame structure setups, bespoke crystal hanging installations, and tailored accent lighting to transform venues into glowing, palatial realms.
+                                </p>
+                                <ul class="text-xs font-display space-y-2 text-champagne font-medium tracking-wider uppercase">
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> 3D Render & Spatial Mockups</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Luxury Floral Architecture</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Custom Table Scapes & Styling</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 img-zoom-container rounded-sm shadow-md">
+                                <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=600&auto=format&fit=crop" alt="Floral Entrance Theme" class="w-full h-56 object-cover img-zoom">
+                            </div>
+                        </div>
+
+                        <!-- Tab: Catering -->
+                        <div id="tab-catering" class="orchestration-content hidden flex flex-col md:flex-row gap-8 items-center transition-opacity duration-500">
+                            <div class="w-full md:w-1/2 space-y-4">
+                                <h4 class="font-serif text-2xl text-charcoal">Imperial Culinary Curation</h4>
+                                <p class="text-sm font-sans text-charcoal-light/75 leading-relaxed font-light">
+                                    Food is a fundamental pillar of Indian hospitality. We curate award-winning chefs and visual catering artists to present high-concept banquets, fusing international techniques with traditional royalty menus (Royal Rajput, Awadhi, and gourmet South Indian).
+                                </p>
+                                <ul class="text-xs font-display space-y-2 text-champagne font-medium tracking-wider uppercase">
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Menu Design & Tasting Sessions</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> High-Concept Gastronomy Displays</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Mixology & Interactive Bars</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 img-zoom-container rounded-sm shadow-md">
+                                <img src="https://images.unsplash.com/photo-1544025162-d76694265947?q=80&w=600&auto=format&fit=crop" alt="Luxury Catering Presentation" class="w-full h-56 object-cover img-zoom">
+                            </div>
+                        </div>
+
+                        <!-- Tab: Cinema -->
+                        <div id="tab-cinema" class="orchestration-content hidden flex flex-col md:flex-row gap-8 items-center transition-opacity duration-500">
+                            <div class="w-full md:w-1/2 space-y-4">
+                                <h4 class="font-serif text-2xl text-charcoal">Cinematographic Legacies</h4>
+                                <p class="text-sm font-sans text-charcoal-light/75 leading-relaxed font-light">
+                                    Your memories deserve to be preserved as fine art. We coordinate exclusively with elite international bridal photographers and cinematic videographers to produce heirloom albums and movies that capture raw, elegant emotions.
+                                </p>
+                                <ul class="text-xs font-display space-y-2 text-champagne font-medium tracking-wider uppercase">
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Fine Art Pre-Wedding Shoots</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Drone & Cinematic Red Camera Teams</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Custom Bound Leather Albums</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 img-zoom-container rounded-sm shadow-md">
+                                <img src="https://images.unsplash.com/photo-1621801306185-1d2a13871ce5?q=80&w=600&auto=format&fit=crop" alt="Artistic Couple Stills" class="w-full h-56 object-cover img-zoom">
+                            </div>
+                        </div>
+
+                        <!-- Tab: Entry -->
+                        <div id="tab-entry" class="orchestration-content hidden flex flex-col md:flex-row gap-8 items-center transition-opacity duration-500">
+                            <div class="w-full md:w-1/2 space-y-4">
+                                <h4 class="font-serif text-2xl text-charcoal">The Grand Arrival</h4>
+                                <p class="text-sm font-sans text-charcoal-light/75 leading-relaxed font-light">
+                                    Designing entrances that capture hearts. From floral chadar walks accompanied by classical violinists, to majestic baraat arrivals with grand brass bands, royal elephants, and cold-pyro layouts.
+                                </p>
+                                <ul class="text-xs font-display space-y-2 text-champagne font-medium tracking-wider uppercase">
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Choreographed Floral Path Walks</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Custom Baraat Audio Maps</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Theatrical Special Effects & Lights</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 img-zoom-container rounded-sm shadow-md">
+                                <img src="https://images.unsplash.com/photo-1596484552834-6a58f850d0d7?q=80&w=600&auto=format&fit=crop" alt="Bride Entry Walk" class="w-full h-56 object-cover img-zoom">
+                            </div>
+                        </div>
+
+                        <!-- Tab: Ent -->
+                        <div id="tab-ent" class="orchestration-content hidden flex flex-col md:flex-row gap-8 items-center transition-opacity duration-500">
+                            <div class="w-full md:w-1/2 space-y-4">
+                                <h4 class="font-serif text-2xl text-charcoal">Elite Performance Curation</h4>
+                                <p class="text-sm font-sans text-charcoal-light/75 leading-relaxed font-light">
+                                    Curating bespoke performance line-ups. We handle booking logistics, rider alignment, and staging for Bollywood playback stars, international aerial acrobats, and authentic Indian classical ensembles.
+                                </p>
+                                <ul class="text-xs font-display space-y-2 text-champagne font-medium tracking-wider uppercase">
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Celebrity Booking & Rider Liaison</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Theatrical Stage & Sound Mapping</li>
+                                    <li><i class="fas fa-check mr-2 text-[9px]"></i> Sangeet Choreography Packages</li>
+                                </ul>
+                            </div>
+                            <div class="w-full md:w-1/2 img-zoom-container rounded-sm shadow-md">
+                                <img src="https://images.unsplash.com/photo-1605371510425-067df7cd7c99?q=80&w=600&auto=format&fit=crop" alt="Grand Sangeet Night" class="w-full h-56 object-cover img-zoom">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Prestige Section ("As Seen In") -->
+    <section class="py-16 bg-ivory border-y border-champagne/10">
+        <div class="max-w-7xl mx-auto px-6 text-center">
+            <span class="uppercase font-display tracking-[0.25em] text-charcoal/45 text-[10px] font-semibold block mb-8">As Featured & Endorsed In</span>
+            <div class="flex flex-wrap justify-center items-center gap-12 lg:gap-24 opacity-40">
+                <span class="font-serif text-2xl tracking-[0.1em] text-charcoal select-none">VOGUE WEDDINGS</span>
+                <span class="font-serif text-2xl italic tracking-[0.05em] text-charcoal select-none">Harper's BAZAAR</span>
+                <span class="font-display text-xl tracking-[0.2em] font-light text-charcoal select-none">BRIDES</span>
+                <span class="font-serif text-2xl tracking-[0.15em] text-charcoal select-none">THE KNOT</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="py-24 lg:py-36 bg-ivory">
+        <div class="max-w-[1400px] mx-auto px-6">
+            <div class="flex flex-col md:flex-row justify-between items-center md:items-end mb-16 reveal">
+                <div class="text-center md:text-left mb-6 md:mb-0">
+                    <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-semibold block mb-4">Visual Journal</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl text-charcoal font-medium">Moments in Eternity</h2>
+                </div>
+                
+                <!-- Category Filter Buttons -->
+                <div class="flex space-x-3 font-display text-[10px] uppercase tracking-widest font-semibold">
+                    <button class="gallery-filter-btn px-4 py-2 border border-champagne bg-champagne text-charcoal transition-all duration-300" data-filter="all">All</button>
+                    <button class="gallery-filter-btn px-4 py-2 border border-champagne/20 hover:border-champagne text-charcoal-light transition-all duration-300" data-filter="ceremonies">Ceremonies</button>
+                    <button class="gallery-filter-btn px-4 py-2 border border-champagne/20 hover:border-champagne text-charcoal-light transition-all duration-300" data-filter="decor">Decor</button>
+                    <button class="gallery-filter-btn px-4 py-2 border border-champagne/20 hover:border-champagne text-charcoal-light transition-all duration-300" data-filter="receptions">Receptions</button>
+                </div>
+            </div>
+
+            <!-- Filterable Masonry Grid -->
+            <div id="gallery-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Image 1 -->
+                <div class="gallery-item show ceremonies img-zoom-container shadow-md cursor-pointer reveal" data-category="ceremonies" onclick="openLightbox(0)">
+                    <img src="https://images.unsplash.com/photo-1596484552834-6a58f850d0d7?q=80&w=800&auto=format&fit=crop" alt="Traditional Indian Bridal Adornment" class="w-full h-[400px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Ceremonies</span>
+                            <h4 class="font-serif text-xl mt-1">Bridal Adornments, Jodhpur</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 2 -->
+                <div class="gallery-item show receptions img-zoom-container shadow-md cursor-pointer reveal reveal-delay-1 md:mt-12" data-category="receptions" onclick="openLightbox(1)">
+                    <img src="https://images.unsplash.com/photo-1522068984920-d3a3eb175402?q=80&w=800&auto=format&fit=crop" alt="Exquisite Dining setup" class="w-full h-[500px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Receptions</span>
+                            <h4 class="font-serif text-xl mt-1">Candelabra Banquet, Jaipur</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 3 -->
+                <div class="gallery-item show ceremonies img-zoom-container shadow-md cursor-pointer reveal reveal-delay-2" data-category="ceremonies" onclick="openLightbox(2)">
+                    <img src="https://images.unsplash.com/photo-1621801306185-1d2a13871ce5?q=80&w=800&auto=format&fit=crop" alt="Heritage Mandap Setup" class="w-full h-[400px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Ceremonies</span>
+                            <h4 class="font-serif text-xl mt-1">The Lake Palace Mandap, Udaipur</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 4 -->
+                <div class="gallery-item show ceremonies img-zoom-container shadow-md cursor-pointer reveal lg:-mt-24" data-category="ceremonies" onclick="openLightbox(3)">
+                    <img src="https://images.unsplash.com/photo-1585806655182-01d7e2e345e6?q=80&w=800&auto=format&fit=crop" alt="Joyful Haldi Moments" class="w-full h-[500px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Ceremonies</span>
+                            <h4 class="font-serif text-xl mt-1">Saffron Skies Haldi, Goa</h4>
+                        </div>
+                    </div>
+                </div>
+                 <!-- Image 5 -->
+                 <div class="gallery-item show decor img-zoom-container shadow-md cursor-pointer reveal reveal-delay-1" data-category="decor" onclick="openLightbox(4)">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=800&auto=format&fit=crop" alt="Traditional floral details" class="w-full h-[400px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Decor</span>
+                            <h4 class="font-serif text-xl mt-1">Lattice Archway Styling, Alila Fort</h4>
+                        </div>
+                    </div>
+                </div>
+                <!-- Image 6 -->
+                <div class="gallery-item show receptions img-zoom-container shadow-md cursor-pointer reveal reveal-delay-2 lg:-mt-12" data-category="receptions" onclick="openLightbox(5)">
+                    <img src="https://images.unsplash.com/photo-1605371510425-067df7cd7c99?q=80&w=800&auto=format&fit=crop" alt="Reception Celebration Dancing" class="w-full h-[500px] object-cover img-zoom">
+                    <div class="absolute inset-0 bg-charcoal/40 opacity-0 hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
+                        <div class="text-ivory">
+                            <span class="text-[9px] uppercase tracking-widest font-display text-champagne font-semibold">Receptions</span>
+                            <h4 class="font-serif text-xl mt-1">Sangeet Afterparty, Grand Hyatt</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Custom Lightbox Modal -->
+    <div id="lightbox-modal" class="fixed inset-0 bg-charcoal/98 z-[100] hidden items-center justify-center select-none">
+        <button onclick="closeLightbox()" class="absolute top-8 right-8 text-ivory/70 hover:text-white text-3xl font-light focus:outline-none transition-colors">
+            <i class="fas fa-times"></i>
+        </button>
+        <button onclick="prevLightboxSlide()" class="absolute left-6 top-1/2 -translate-y-1/2 text-ivory/60 hover:text-white text-4xl font-light focus:outline-none transition-colors">
+            <i class="fas fa-chevron-left"></i>
+        </button>
+        <div class="max-w-[85vw] max-h-[80vh] flex flex-col items-center">
+            <img id="lightbox-img" src="" alt="" class="max-w-full max-h-[70vh] object-contain shadow-2xl rounded-sm">
+            <div class="mt-6 text-center">
+                <span id="lightbox-category" class="text-[10px] tracking-[0.25em] font-display text-champagne uppercase font-semibold">Category</span>
+                <h4 id="lightbox-title" class="font-serif text-2xl text-ivory mt-2 font-light">Title of Image</h4>
+            </div>
+        </div>
+        <button onclick="nextLightboxSlide()" class="absolute right-6 top-1/2 -translate-y-1/2 text-ivory/60 hover:text-white text-4xl font-light focus:outline-none transition-colors">
+            <i class="fas fa-chevron-right"></i>
+        </button>
+        <div class="absolute bottom-6 left-1/2 -translate-x-1/2 text-ivory/50 font-display text-xs tracking-widest">
+            <span id="lightbox-index">1</span> / <span id="lightbox-total">6</span>
+        </div>
+    </div>
+
+    <!-- Estimator Section -->
+    <section id="estimator" class="py-24 lg:py-36 bg-beige">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16 reveal">
+                <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-semibold block mb-4 font-bold">Interactive Scope Planner</span>
+                <h2 class="font-serif text-4xl lg:text-5xl text-charcoal font-medium">Design Your Celebration</h2>
+                <p class="font-sans text-charcoal-light/70 font-light mt-4 max-w-xl mx-auto text-sm leading-relaxed">
+                    Configure a digital blueprint of your requirements to view a baseline estimate, custom built according to our base package metrics.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start reveal">
+                <!-- Configuration panel -->
+                <div class="lg:col-span-8 bg-ivory border border-champagne/15 rounded-sm p-8 lg:p-12 space-y-10 shadow-sm">
+                    
+                    <!-- Planning Tiers -->
+                    <div>
+                        <h4 class="font-serif text-xl text-charcoal mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full border border-champagne text-champagne text-sm flex items-center justify-center mr-3">1</span>
+                            Planning & Orchestration Tier
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="plan-tier" value="12000" class="sr-only" checked onchange="calculateScope()">
+                                <div>
+                                    <span class="block font-display text-xs uppercase tracking-widest text-champagne font-bold mb-1">Standard Elegance</span>
+                                    <span class="block text-xl font-serif text-charcoal mt-2">Base Planning</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Coordination, venue check, timelines & baseline vendor logistics.</span>
+                            </label>
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="plan-tier" value="15000" class="sr-only" onchange="calculateScope()">
+                                <div>
+                                    <span class="block font-display text-xs uppercase tracking-widest text-champagne font-bold mb-1">Full Service</span>
+                                    <span class="block text-xl font-serif text-charcoal mt-2">All-Inclusive</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Complete logistics management, hospitality design, full rehearsals.</span>
+                            </label>
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="plan-tier" value="18000" class="sr-only" onchange="calculateScope()">
+                                <div>
+                                    <span class="block font-display text-xs uppercase tracking-widest text-champagne font-bold mb-1">Ultra Luxury</span>
+                                    <span class="block text-xl font-serif text-charcoal mt-2">Palatial Tier</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Dedicated founder supervision, global compliance, VIP assistance protocols.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Destination Multipliers -->
+                    <div>
+                        <h4 class="font-serif text-xl text-charcoal mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full border border-champagne text-champagne text-sm flex items-center justify-center mr-3">2</span>
+                            Destination Location
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="location" value="0" class="sr-only" checked onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-xl font-serif text-charcoal">Local Base</span>
+                                    <span class="block font-display text-[9px] uppercase tracking-widest text-charcoal-light/60 mt-1">Mumbai / Suburbs</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Standard local travel structures apply. Zero logistics surcharge.</span>
+                            </label>
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="location" value="4000" class="sr-only" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-xl font-serif text-charcoal">Domestic Destination</span>
+                                    <span class="block font-display text-[9px] uppercase tracking-widest text-charcoal-light/60 mt-1">Rajasthan / Goa</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Requires site travel and outstation setup team coordination.</span>
+                            </label>
+                            <label class="cursor-pointer border border-champagne/20 hover:border-champagne hover:bg-champagne-light/20 p-5 rounded-sm flex flex-col justify-between transition-all duration-300">
+                                <input type="radio" name="location" value="8000" class="sr-only" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-xl font-serif text-charcoal">Global Destination</span>
+                                    <span class="block font-display text-[9px] uppercase tracking-widest text-charcoal-light/60 mt-1">Bali / Lake Como</span>
+                                </div>
+                                <span class="block text-xs text-charcoal-light/60 mt-4 leading-normal font-light">Includes international flight logistical coordination and customs licensing.</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Custom Add-ons -->
+                    <div>
+                        <h4 class="font-serif text-xl text-charcoal mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full border border-champagne text-champagne text-sm flex items-center justify-center mr-3">3</span>
+                            Exclusive Customizations
+                        </h4>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 font-sans text-sm">
+                            <label class="flex items-center space-x-3 p-4 border border-champagne/10 rounded-sm cursor-pointer hover:border-champagne transition-all duration-300">
+                                <input type="checkbox" id="addon-design" value="5000" class="w-4 h-4 accent-champagne text-champagne" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-charcoal font-medium">Premium Custom UI/UX Design</span>
+                                    <span class="block text-xs text-charcoal-light/50 font-light">Custom layout structure matching proposal guidelines (Option 2).</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border border-champagne/10 rounded-sm cursor-pointer hover:border-champagne transition-all duration-300">
+                                <input type="checkbox" id="addon-catering" value="3000" class="w-4 h-4 accent-champagne text-champagne" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-charcoal font-medium">Imperial Gastronomy Curation</span>
+                                    <span class="block text-xs text-charcoal-light/50 font-light">Food tasting management, bar mixologists, visual layouts.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border border-champagne/10 rounded-sm cursor-pointer hover:border-champagne transition-all duration-300">
+                                <input type="checkbox" id="addon-cinema" value="4000" class="w-4 h-4 accent-champagne text-champagne" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-charcoal font-medium">Cinematic Capture Liaison</span>
+                                    <span class="block text-xs text-charcoal-light/50 font-light">Booking elite photographers, directing visual storyboard elements.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-center space-x-3 p-4 border border-champagne/10 rounded-sm cursor-pointer hover:border-champagne transition-all duration-300">
+                                <input type="checkbox" id="addon-sangeet" value="3000" class="w-4 h-4 accent-champagne text-champagne" onchange="calculateScope()">
+                                <div>
+                                    <span class="block text-charcoal font-medium">Sangeet Show Choreography</span>
+                                    <span class="block text-xs text-charcoal-light/50 font-light">Stage direction, artist management, backup dance coordination.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Guest count -->
+                    <div>
+                        <h4 class="font-serif text-xl text-charcoal mb-4 flex items-center">
+                            <span class="w-8 h-8 rounded-full border border-champagne text-champagne text-sm flex items-center justify-center mr-3">4</span>
+                            Guest Thresholds
+                        </h4>
+                        <div class="font-sans">
+                            <input type="range" id="guest-slider" min="50" max="1000" step="50" value="200" class="w-full h-1 bg-champagne-light rounded-lg appearance-none cursor-pointer accent-champagne" oninput="updateGuestDisplay(); calculateScope();">
+                            <div class="flex justify-between text-xs text-charcoal-light/60 mt-2 font-display uppercase tracking-widest font-semibold">
+                                <span>50 Guests</span>
+                                <span id="guest-count-val" class="text-champagne font-bold text-sm bg-champagne-light/50 px-3 py-1 rounded">200 Guests</span>
+                                <span>1000+ Guests</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Live Quote Box -->
+                <div class="lg:col-span-4 sticky top-28 bg-charcoal text-ivory border border-champagne/20 rounded-sm p-8 shadow-lg">
+                    <span class="uppercase font-display tracking-[0.25em] text-champagne text-[10px] font-bold block mb-2">Estimate Summary</span>
+                    <h3 class="font-serif text-3xl mb-6">Investment Guide</h3>
+                    <div class="border-t border-b border-white/10 py-6 space-y-4 font-sans text-sm font-light text-ivory/80">
+                        <div class="flex justify-between">
+                            <span>Base Plan Tier</span>
+                            <span id="summary-tier-cost">₹12,000</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Location Surcharge</span>
+                            <span id="summary-loc-cost">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Interactive Add-ons</span>
+                            <span id="summary-addons-cost">₹0</span>
+                        </div>
+                        <div class="flex justify-between">
+                            <span>Guest Management</span>
+                            <span id="summary-guest-cost">₹0</span>
+                        </div>
+                    </div>
+                    <div class="pt-6">
+                        <div class="flex justify-between items-baseline mb-8">
+                            <span class="font-display uppercase tracking-[0.2em] text-[10px] text-champagne font-bold">Estimated Quote</span>
+                            <span id="estimate-total" class="font-serif text-4xl text-ivory">₹12,000</span>
+                        </div>
+                        <p class="text-[10px] font-sans text-ivory/50 leading-relaxed mb-6 font-light">
+                            *This serves as a concept budget calculation based on base package structures in our proposal (Option 1 & Option 2). Domain & Hosting (₹2,800 to ₹7,500/yr) are billed separately.
+                        </p>
+                        <button onclick="applyEstimateToInquiry()" class="w-full bg-champagne text-charcoal uppercase tracking-[0.2em] text-xs font-display font-bold py-4 hover:bg-white hover:text-charcoal transition-all duration-300 shadow-md">
+                            Apply to Inquiry
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-24 lg:py-36 bg-charcoal text-ivory relative overflow-hidden">
+        <!-- Soft background glow -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-full bg-champagne/5 blur-[120px] rounded-full pointer-events-none"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10 text-center">
+            <i class="fas fa-quote-right text-5xl text-champagne mb-10 opacity-30"></i>
+            
+            <!-- Sliding Carousel -->
+            <div class="relative overflow-hidden min-h-[300px] md:min-h-[220px]">
+                <!-- Testimonial 1 -->
+                <div class="testimonial-slide active transition-all duration-700 block">
+                    <h3 class="font-serif text-3xl md:text-4xl lg:text-[2.65rem] leading-[1.3] mb-10 font-light italic text-ivory/95">
+                        "Saffron did not merely manage our wedding; they fiercely guarded our peace. Every visual detail was an immaculate canvas reflecting our heritage. Walking into our reception room left us completely breathless."
+                    </h3>
+                    <div class="flex flex-col items-center">
+                        <p class="font-display uppercase tracking-[0.25em] text-champagne text-xs font-semibold mb-1.5">Anya & Rohan</p>
+                        <p class="font-sans text-[11px] text-ivory/50 uppercase tracking-[0.1em]">Umaid Bhawan Palace, Jodhpur</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 2 -->
+                <div class="testimonial-slide transition-all duration-700 hidden">
+                    <h3 class="font-serif text-3xl md:text-4xl lg:text-[2.65rem] leading-[1.3] mb-10 font-light italic text-ivory/95">
+                        "Hosting a destination wedding in Udaipur felt like a logistical nightmare until Garv and his team took over. They orchestrated a 300-guest palace wedding with absolute elegance, precision, and stellar hospitality."
+                    </h3>
+                    <div class="flex flex-col items-center">
+                        <p class="font-display uppercase tracking-[0.25em] text-champagne text-xs font-semibold mb-1.5">Mira & Kabir</p>
+                        <p class="font-sans text-[11px] text-ivory/50 uppercase tracking-[0.1em]">Jagmandir Island Palace, Udaipur</p>
+                    </div>
+                </div>
+
+                <!-- Testimonial 3 -->
+                <div class="testimonial-slide transition-all duration-700 hidden">
+                    <h3 class="font-serif text-3xl md:text-4xl lg:text-[2.65rem] leading-[1.3] mb-10 font-light italic text-ivory/95">
+                        "The spatial design elements created for our Lake Como celebration were stunning. Their attention to detail, bespoke menu curation, and vendor liaison on an international scale was flawless."
+                    </h3>
+                    <div class="flex flex-col items-center">
+                        <p class="font-display uppercase tracking-[0.25em] text-champagne text-xs font-semibold mb-1.5">Priya & Arjun</p>
+                        <p class="font-sans text-[11px] text-ivory/50 uppercase tracking-[0.1em]">Villa d'Este, Lake Como</p>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Carousel Dot Indicators -->
+            <div class="flex justify-center space-x-4 mt-12">
+                <button class="testimonial-dot w-2 h-2 rounded-full bg-champagne transition-all" onclick="setTestimonialSlide(0)"></button>
+                <button class="testimonial-dot w-2 h-2 rounded-full bg-ivory/30 hover:bg-champagne/60 transition-all" onclick="setTestimonialSlide(1)"></button>
+                <button class="testimonial-dot w-2 h-2 rounded-full bg-ivory/30 hover:bg-champagne/60 transition-all" onclick="setTestimonialSlide(2)"></button>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-24 lg:py-36 bg-ivory">
+        <div class="max-w-4xl mx-auto px-6">
+            <div class="text-center mb-16 reveal">
+                <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-semibold block mb-4">Inquiry Guide</span>
+                <h2 class="font-serif text-4xl lg:text-5xl text-charcoal font-medium">Frequently Asked Questions</h2>
+            </div>
+
+            <!-- Accordion container -->
+            <div class="space-y-4 reveal">
+                <!-- FAQ 1 -->
+                <div class="border-b border-champagne/20 pb-5">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left py-3 focus:outline-none group">
+                        <span class="font-serif text-xl text-charcoal group-hover:text-champagne transition-colors duration-300">How far in advance should we commission your services?</span>
+                        <span class="faq-icon text-champagne transform transition-transform duration-300"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="font-sans text-sm text-charcoal-light/75 pt-3 pb-2 leading-relaxed font-light">
+                            We recommend commissioning our services 9 to 12 months before your planned celebration date. Because we limit our commissions to a small number of weddings per calendar year, popular dates in the traditional Indian wedding season (November to February) book out very quickly.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 2 -->
+                <div class="border-b border-champagne/20 pb-5">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left py-3 focus:outline-none group">
+                        <span class="font-serif text-xl text-charcoal group-hover:text-champagne transition-colors duration-300">Do you offer planning for outstation/international weddings?</span>
+                        <span class="faq-icon text-champagne transform transition-transform duration-300"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="font-sans text-sm text-charcoal-light/75 pt-3 pb-2 leading-relaxed font-light">
+                            Yes, absolutely. Saffron operates globally. We manage destination properties in Udaipur, Jodhpur, Goa, Kerala, and international venues in Thailand, Bali, and Europe. Our outstation package structures cover all vendor sourcing, logistics compliance, and hotel coordination.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 3 -->
+                <div class="border-b border-champagne/20 pb-5">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left py-3 focus:outline-none group">
+                        <span class="font-serif text-xl text-charcoal group-hover:text-champagne transition-colors duration-300">Can we customize our selections on your estimator tool?</span>
+                        <span class="faq-icon text-champagne transform transition-transform duration-300"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="font-sans text-sm text-charcoal-light/75 pt-3 pb-2 leading-relaxed font-light">
+                            Yes, the Cost Estimator tool displays a ballpark pricing configuration matching our base development framework. Once applied, we use those selections to create a finalized, bespoke contract proposal itemising all operational parameters.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- FAQ 4 -->
+                <div class="border-b border-champagne/20 pb-5">
+                    <button class="faq-toggle w-full flex justify-between items-center text-left py-3 focus:outline-none group">
+                        <span class="font-serif text-xl text-charcoal group-hover:text-champagne transition-colors duration-300">What is the distinction between standard and premium design packages?</span>
+                        <span class="faq-icon text-champagne transform transition-transform duration-300"><i class="fas fa-plus"></i></span>
+                    </button>
+                    <div class="faq-answer max-h-0 overflow-hidden transition-all duration-500 ease-in-out">
+                        <p class="font-sans text-sm text-charcoal-light/75 pt-3 pb-2 leading-relaxed font-light">
+                            As outlined in our website proposal, standard design features high-quality preset layouts configured with your branding. The premium custom package includes custom-crafted layouts, interactive spatial elements, fine-tuned micro-interactions, and custom database integrations for complex guest management options.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact/Inquiry Section -->
+    <section id="contact" class="py-24 lg:py-36 bg-charcoal text-ivory relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 grid grid-cols-1 lg:grid-cols-2 gap-20">
+            
+            <!-- Contact Info -->
+            <div class="reveal flex flex-col justify-between">
+                <div>
+                    <span class="uppercase font-display tracking-[0.25em] text-champagne text-xs font-bold block mb-4">Inquire</span>
+                    <h2 class="font-serif text-4xl lg:text-5xl text-ivory mb-8 font-medium">Begin Your Journey</h2>
+                    <p class="font-sans text-ivory/70 font-light leading-relaxed mb-12 max-w-md text-sm">
+                        To maintain our standards of execution, we strictly limit our commissions. Please outline your proposal scope via the inquiry form, and our creative suite will contact you within 48 hours.
+                    </p>
+                </div>
+
+                <div class="space-y-6 font-display text-xs tracking-[0.2em] uppercase text-ivory/80">
+                    <div class="flex items-center space-x-5">
+                        <i class="far fa-envelope text-champagne text-lg w-5 text-center"></i>
+                        <a href="mailto:hello@saffronweddings.com" class="hover:text-champagne transition-colors duration-300">hello@saffronweddings.com</a>
+                    </div>
+                    <div class="flex items-center space-x-5">
+                        <i class="fas fa-phone-alt text-champagne text-lg w-5 text-center"></i>
+                        <a href="tel:+919876543210" class="hover:text-champagne transition-colors duration-300">+91 98765 43210</a>
+                    </div>
+                    <div class="flex items-center space-x-5">
+                        <i class="fas fa-map-marker-alt text-champagne text-lg w-5 text-center"></i>
+                        <span class="font-light">Mumbai & Rajasthan, Creating Worldwide</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Form -->
+            <div class="glass-card-dark p-8 md:p-12 shadow-2xl reveal reveal-delay-1">
+                <form class="space-y-8" onsubmit="event.preventDefault(); handleInquirySubmit(this);">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <input type="text" id="inq-name" placeholder="Your Full Names" class="input-minimal input-dark" required>
+                        </div>
+                        <div>
+                            <input type="email" id="inq-email" placeholder="Email Address" class="input-minimal input-dark" required>
+                        </div>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <input type="tel" id="inq-phone" placeholder="Phone Number" class="input-minimal input-dark" required>
+                        </div>
+                        <div>
+                            <input type="date" id="inq-date" placeholder="Proposed Date" class="input-minimal input-dark text-white/50">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <div>
+                            <input type="text" id="inq-venue" placeholder="Desired Venue / Location" class="input-minimal input-dark">
+                        </div>
+                        <div>
+                            <select id="inq-tier" class="input-minimal input-dark bg-charcoal select-none">
+                                <option class="text-charcoal" value="" disabled selected>Select Scope Tier</option>
+                                <option class="text-charcoal" value="standard">Standard Elegance (Base Plan)</option>
+                                <option class="text-charcoal" value="full">Full Service (All-Inclusive)</option>
+                                <option class="text-charcoal" value="palace">Ultra Luxury (Palatial Tier)</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <input type="text" id="inq-budget" placeholder="Estimated Budget Scope (or auto-filled)" class="input-minimal input-dark">
+                    </div>
+
+                    <div>
+                        <textarea id="inq-message" rows="4" placeholder="Share your unique vision, traditions & desires..." class="input-minimal input-dark resize-none"></textarea>
+                    </div>
+
+                    <button type="submit" class="w-full bg-champagne text-charcoal font-display font-semibold uppercase tracking-[0.25em] text-xs py-4 hover:bg-ivory hover:text-charcoal transition-all duration-500 shadow-md">
+                        Submit Inquiry
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-charcoal text-ivory/50 pt-20 pb-8 border-t border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 flex flex-col md:flex-row justify-between items-center md:items-end">
+            
+            <div class="mb-10 md:mb-0 text-center md:text-left">
+                <a href="#" class="font-serif text-3xl tracking-widest text-ivory flex flex-col md:items-start items-center leading-none mb-4 select-none">
+                    <span class="uppercase tracking-[0.25em] font-light">Saffron</span>
+                </a>
+                <p class="font-display text-[9px] tracking-[0.25em] font-semibold text-champagne uppercase">Crafting Timeless Legacies.</p>
+            </div>
+
+            <div class="flex space-x-8 mb-10 md:mb-0 text-xl text-ivory/65">
+                <a href="#" class="hover:text-champagne transition-colors duration-300"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-champagne transition-colors duration-300"><i class="fab fa-pinterest-p"></i></a>
+                <a href="#" class="hover:text-champagne transition-colors duration-300"><i class="fab fa-facebook-f"></i></a>
+            </div>
+
+        </div>
+        
+        <div class="max-w-7xl mx-auto px-6 lg:px-12 mt-16 pt-8 border-t border-white/5 flex flex-col md:flex-row justify-between items-center font-display text-[9px] uppercase tracking-[0.25em]">
+            <p>&copy; 2026 Saffron Wedding Planner. All Rights Reserved. Designed by Garv.</p>
+            <div class="flex space-x-6 mt-4 md:mt-0 font-semibold">
+                <a href="#" class="hover:text-champagne transition-colors duration-300">Privacy Policy</a>
+                <a href="#" class="hover:text-champagne transition-colors duration-300">Terms of Service</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Floating Audio Ambient Player -->
+    <div class="fixed bottom-6 left-6 z-50 flex items-center bg-charcoal/90 backdrop-blur-md border border-champagne/20 rounded-full px-4 py-2.5 shadow-lg group transition-all duration-300">
+        <button id="music-toggle-btn" class="text-champagne hover:text-white transition-colors flex items-center justify-center focus:outline-none" onclick="toggleAmbientMusic()">
+            <i id="music-btn-icon" class="fas fa-play text-xs mr-2"></i>
+            <span class="font-display text-[9px] tracking-widest uppercase font-semibold text-ivory/70 mr-3">Ambient</span>
+        </button>
+        <!-- Interactive visualizer -->
+        <div id="music-wave" class="music-wave flex items-end h-[10px]">
+            <span></span>
+            <span></span>
+            <span></span>
+            <span></span>
+        </div>
+        <audio id="ambient-audio" loop preload="auto">
+            <!-- Soothing, royalty-free acoustic background guitar track -->
+            <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-8.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/919876543210" target="_blank" class="fixed bottom-6 right-6 bg-[#25D366] text-white w-14 h-14 rounded-full flex justify-center items-center text-3xl shadow-lg hover:scale-110 transition-transform duration-300 z-50 group pulse-ring">
+        <i class="fab fa-whatsapp"></i>
+        <!-- Tooltip -->
+        <span class="absolute right-16 bg-charcoal border border-champagne/20 text-champagne text-[10px] uppercase font-display font-semibold px-3 py-1.5 rounded opacity-0 group-hover:opacity-100 transition-opacity duration-300 whitespace-nowrap tracking-widest shadow-md">Chat with us</span>
+    </a>
+
+    <!-- Scripts -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            
+            // 1. Interactive Cursor Animation (Desktop only)
+            const cursor = document.getElementById('custom-cursor');
+            const cursorDot = document.getElementById('custom-cursor-dot');
+            let mouseX = 0, mouseY = 0;
+            let cursorX = 0, cursorY = 0;
+
+            document.addEventListener('mousemove', (e) => {
+                mouseX = e.clientX;
+                mouseY = e.clientY;
+                cursorDot.style.left = mouseX + 'px';
+                cursorDot.style.top = mouseY + 'px';
+            });
+
+            function animateCursor() {
+                let dx = mouseX - cursorX;
+                let dy = mouseY - cursorY;
+                cursorX += dx * 0.15;
+                cursorY += dy * 0.15;
+                cursor.style.left = cursorX + 'px';
+                cursor.style.top = cursorY + 'px';
+                requestAnimationFrame(animateCursor);
+            }
+            animateCursor();
+
+            // Hover state expansions for cursor
+            const hoverables = document.querySelectorAll('a, button, input, select, textarea, label, [onclick]');
+            hoverables.forEach(item => {
+                item.addEventListener('mouseenter', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1.6)';
+                    cursor.style.backgroundColor = 'rgba(197, 168, 128, 0.12)';
+                    cursor.style.borderColor = '#C5A880';
+                });
+                item.addEventListener('mouseleave', () => {
+                    cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+                    cursor.style.backgroundColor = 'transparent';
+                    cursor.style.borderColor = '#C5A880';
+                });
+            });
+
+            // 2. Mobile Menu Toggle
+            const menuBtn = document.getElementById('mobile-menu-btn');
+            const closeBtn = document.getElementById('close-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileLinks = document.querySelectorAll('.mobile-link');
+
+            function toggleMenu() {
+                mobileMenu.classList.toggle('translate-x-full');
+                document.body.classList.toggle('overflow-hidden');
+            }
+
+            menuBtn.addEventListener('click', toggleMenu);
+            closeBtn.addEventListener('click', toggleMenu);
+            mobileLinks.forEach(link => {
+                link.addEventListener('click', toggleMenu);
+            });
+
+            // 3. Navbar Scroll Visual Response
+            const navbar = document.getElementById('navbar');
+            window.addEventListener('scroll', () => {
+                if (window.scrollY > 40) {
+                    navbar.classList.add('py-3.5', 'shadow-md', 'bg-ivory/95');
+                    navbar.classList.remove('py-5', 'bg-ivory/80');
+                } else {
+                    navbar.classList.add('py-5', 'bg-ivory/80');
+                    navbar.classList.remove('py-3.5', 'shadow-md', 'bg-ivory/95');
+                }
+            });
+
+            // 4. Hero Slideshow Auto-play
+            let activeSlideIndex = 0;
+            const heroSlides = document.querySelectorAll('.hero-slide');
+            function advanceHeroSlides() {
+                heroSlides[activeSlideIndex].classList.remove('active');
+                activeSlideIndex = (activeSlideIndex + 1) % heroSlides.length;
+                heroSlides[activeSlideIndex].classList.add('active');
+            }
+            setInterval(advanceHeroSlides, 6000);
+
+            // 5. Scroll Reveal Intersection Observer
+            const revealElements = document.querySelectorAll('.reveal');
+            const revealOptions = {
+                threshold: 0.1,
+                rootMargin: "0px 0px -60px 0px"
+            };
+
+            const revealOnScroll = new IntersectionObserver(function(entries, observer) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, revealOptions);
+
+            revealElements.forEach(el => {
+                revealOnScroll.observe(el);
+            });
+
+            // 6. Signature Orchestrations (Tabs switcher)
+            const tabs = document.querySelectorAll('.orchestrations-tab');
+            const contents = document.querySelectorAll('.orchestration-content');
+
+            tabs.forEach(tab => {
+                tab.addEventListener('click', () => {
+                    // Update active tab buttons
+                    tabs.forEach(t => {
+                        t.classList.remove('border-champagne', 'bg-champagne-light/50');
+                        t.classList.add('border-transparent');
+                    });
+                    tab.classList.add('border-champagne', 'bg-champagne-light/50');
+                    tab.classList.remove('border-transparent');
+
+                    // Show target content
+                    const target = tab.getAttribute('data-target');
+                    contents.forEach(content => {
+                        content.classList.add('hidden');
+                    });
+                    document.getElementById(target).classList.remove('hidden');
+                });
+            });
+
+            // 7. Gallery Category Filter
+            const filterBtns = document.querySelectorAll('.gallery-filter-btn');
+            const galleryItems = document.querySelectorAll('.gallery-item');
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    // Update active filter style
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-champagne', 'text-charcoal');
+                        b.classList.add('border-champagne/20');
+                    });
+                    btn.classList.add('bg-champagne', 'text-charcoal');
+                    btn.classList.remove('border-champagne/20');
+
+                    const filterValue = btn.getAttribute('data-filter');
+
+                    galleryItems.forEach(item => {
+                        if (filterValue === 'all' || item.getAttribute('data-category') === filterValue) {
+                            item.classList.remove('hidden');
+                            setTimeout(() => { item.style.opacity = '1'; item.style.transform = 'scale(1)'; }, 20);
+                        } else {
+                            item.style.opacity = '0';
+                            item.style.transform = 'scale(0.9)';
+                            setTimeout(() => item.classList.add('hidden'), 350);
+                        }
+                    });
+                });
+            });
+
+            // 8. FAQ Accordion Systems
+            const faqToggles = document.querySelectorAll('.faq-toggle');
+            faqToggles.forEach(toggle => {
+                toggle.addEventListener('click', () => {
+                    const answer = toggle.nextElementSibling;
+                    const icon = toggle.querySelector('.faq-icon i');
+
+                    if (answer.style.maxHeight && answer.style.maxHeight !== '0px') {
+                        answer.style.maxHeight = '0px';
+                        icon.classList.remove('fa-minus');
+                        icon.classList.add('fa-plus');
+                    } else {
+                        // Collapse others
+                        document.querySelectorAll('.faq-answer').forEach(ans => ans.style.maxHeight = '0px');
+                        document.querySelectorAll('.faq-icon i').forEach(ic => { ic.classList.remove('fa-minus'); ic.classList.add('fa-plus'); });
+
+                        answer.style.maxHeight = answer.scrollHeight + 'px';
+                        icon.classList.remove('fa-plus');
+                        icon.classList.add('fa-minus');
+                    }
+                });
+            });
+
+            // Initial Scope Calculation
+            calculateScope();
+        });
+
+        // 9. Lightbox Modal Gallery functions
+        let currentLightboxIndex = 0;
+        const lightboxImagesData = [
+            { src: 'https://images.unsplash.com/photo-1596484552834-6a58f850d0d7?q=80&w=1200', title: 'Bridal Adornments, Jodhpur', category: 'Ceremonies' },
+            { src: 'https://images.unsplash.com/photo-1522068984920-d3a3eb175402?q=80&w=1200', title: 'Candelabra Banquet, Jaipur', category: 'Receptions' },
+            { src: 'https://images.unsplash.com/photo-1621801306185-1d2a13871ce5?q=80&w=1200', title: 'The Lake Palace Mandap, Udaipur', category: 'Ceremonies' },
+            { src: 'https://images.unsplash.com/photo-1585806655182-01d7e2e345e6?q=80&w=1200', title: 'Saffron Skies Haldi, Goa', category: 'Ceremonies' },
+            { src: 'https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=1200', title: 'Lattice Archway Styling, Alila Fort', category: 'Decor' },
+            { src: 'https://images.unsplash.com/photo-1605371510425-067df7cd7c99?q=80&w=1200', title: 'Sangeet Afterparty, Grand Hyatt', category: 'Receptions' }
+        ];
+
+        function openLightbox(index) {
+            currentLightboxIndex = index;
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            updateLightboxContent();
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            document.body.style.overflow = 'auto';
+        }
+
+        function updateLightboxContent() {
+            const data = lightboxImagesData[currentLightboxIndex];
+            document.getElementById('lightbox-img').src = data.src;
+            document.getElementById('lightbox-title').innerText = data.title;
+            document.getElementById('lightbox-category').innerText = data.category;
+            document.getElementById('lightbox-index').innerText = currentLightboxIndex + 1;
+            document.getElementById('lightbox-total').innerText = lightboxImagesData.length;
+        }
+
+        function nextLightboxSlide() {
+            currentLightboxIndex = (currentLightboxIndex + 1) % lightboxImagesData.length;
+            updateLightboxContent();
+        }
+
+        function prevLightboxSlide() {
+            currentLightboxIndex = (currentLightboxIndex - 1 + lightboxImagesData.length) % lightboxImagesData.length;
+            updateLightboxContent();
+        }
+
+        // Close lightbox on click outside the image
+        document.getElementById('lightbox-modal').addEventListener('click', (e) => {
+            if (e.target.id === 'lightbox-modal') {
+                closeLightbox();
+            }
+        });
+
+        // 10. Cost & Scope Estimator Core Logic
+        function updateGuestDisplay() {
+            const val = document.getElementById('guest-slider').value;
+            document.getElementById('guest-count-val').innerText = `${val} Guests`;
+        }
+
+        function calculateScope() {
+            // Selected Tier
+            const tierVal = parseInt(document.querySelector('input[name="plan-tier"]:checked').value);
+            
+            // Location
+            const locVal = parseInt(document.querySelector('input[name="location"]:checked').value);
+            
+            // Add-ons
+            let addonsCost = 0;
+            if (document.getElementById('addon-design').checked) addonsCost += parseInt(document.getElementById('addon-design').value);
+            if (document.getElementById('addon-catering').checked) addonsCost += parseInt(document.getElementById('addon-catering').value);
+            if (document.getElementById('addon-cinema').checked) addonsCost += parseInt(document.getElementById('addon-cinema').value);
+            if (document.getElementById('addon-sangeet').checked) addonsCost += parseInt(document.getElementById('addon-sangeet').value);
+
+            // Guests surcharge
+            const guests = parseInt(document.getElementById('guest-slider').value);
+            let guestCost = 0;
+            if (guests > 150 && guests <= 500) {
+                guestCost = 3000;
+            } else if (guests > 500) {
+                guestCost = 6000;
+            }
+
+            const totalEstimate = tierVal + locVal + addonsCost + guestCost;
+
+            // Update Summary Text
+            document.getElementById('summary-tier-cost').innerText = `₹${tierVal.toLocaleString('en-IN')}`;
+            document.getElementById('summary-loc-cost').innerText = `₹${locVal.toLocaleString('en-IN')}`;
+            document.getElementById('summary-addons-cost').innerText = `₹${addonsCost.toLocaleString('en-IN')}`;
+            document.getElementById('summary-guest-cost').innerText = `₹${guestCost.toLocaleString('en-IN')}`;
+            document.getElementById('estimate-total').innerText = `₹${totalEstimate.toLocaleString('en-IN')}`;
+        }
+
+        function applyEstimateToInquiry() {
+            const tierInput = document.querySelector('input[name="plan-tier"]:checked');
+            let tierName = "Standard Elegance";
+            if (tierInput.value === "15000") tierName = "Full Service";
+            if (tierInput.value === "18000") tierName = "Ultra Luxury";
+
+            const selectEl = document.getElementById('inq-tier');
+            if (tierName === "Standard Elegance") selectEl.value = "standard";
+            if (tierName === "Full Service") selectEl.value = "full";
+            if (tierName === "Ultra Luxury") selectEl.value = "palace";
+
+            const locationName = document.querySelector('input[name="location"]:checked').parentElement.querySelector('span').innerText;
+            const guestsVal = document.getElementById('guest-slider').value;
+            const totalQuote = document.getElementById('estimate-total').innerText;
+
+            // Set budget field text
+            document.getElementById('inq-budget').value = `Ballpark Scope: ${totalQuote} (${guestsVal} Guests, ${locationName})`;
+            
+            // Build message prefill details
+            let msg = `Greetings Saffron Suite,\nI have calculated a baseline quote using your Scope Planner.\nConfiguration:\n- Planning Tier: ${tierName}\n- Location: ${locationName}\n- Guest Count: ${guestsVal} guests\n`;
+            
+            let addons = [];
+            if (document.getElementById('addon-design').checked) addons.push("Premium Custom UI/UX Design");
+            if (document.getElementById('addon-catering').checked) addons.push("Imperial Gastronomy Curation");
+            if (document.getElementById('addon-cinema').checked) addons.push("Cinematic Capture Liaison");
+            if (document.getElementById('addon-sangeet').checked) addons.push("Sangeet Show Choreography");
+            
+            if (addons.length > 0) {
+                msg += `- Custom Add-ons: ${addons.join(', ')}\n`;
+            }
+            msg += `Kindly align this inside our proposal discussions.`;
+            document.getElementById('inq-message').value = msg;
+
+            // Scroll to Form
+            document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+
+            // Visual Notification
+            const cursor = document.getElementById('custom-cursor');
+            cursor.style.borderColor = '#25D366';
+            cursor.style.transform = 'translate(-50%, -50%) scale(2)';
+            setTimeout(() => {
+                cursor.style.borderColor = '#C5A880';
+                cursor.style.transform = 'translate(-50%, -50%) scale(1)';
+            }, 1000);
+        }
+
+        // 11. Testimonials Slide Switcher
+        let activeTestimonialIndex = 0;
+        const testimonialSlides = document.querySelectorAll('.testimonial-slide');
+        const testimonialDots = document.querySelectorAll('.testimonial-dot');
+
+        function setTestimonialSlide(index) {
+            testimonialSlides[activeTestimonialIndex].classList.add('hidden');
+            testimonialSlides[activeTestimonialIndex].classList.remove('block');
+            testimonialDots[activeTestimonialIndex].classList.remove('bg-champagne');
+            testimonialDots[activeTestimonialIndex].classList.add('bg-ivory/30');
+
+            activeTestimonialIndex = index;
+
+            testimonialSlides[activeTestimonialIndex].classList.remove('hidden');
+            testimonialSlides[activeTestimonialIndex].classList.add('block');
+            testimonialDots[activeTestimonialIndex].classList.add('bg-champagne');
+            testimonialDots[activeTestimonialIndex].classList.remove('bg-ivory/30');
+        }
+
+        // Auto rotate testimonials
+        setInterval(() => {
+            let nextIndex = (activeTestimonialIndex + 1) % testimonialSlides.length;
+            setTestimonialSlide(nextIndex);
+        }, 8000);
+
+        // 12. Floating Audio Player Logic
+        function toggleAmbientMusic() {
+            const audio = document.getElementById('ambient-audio');
+            const wave = document.getElementById('music-wave');
+            const icon = document.getElementById('music-btn-icon');
+
+            if (audio.paused) {
+                audio.play().then(() => {
+                    wave.classList.add('playing');
+                    icon.classList.remove('fa-play');
+                    icon.classList.add('fa-pause');
+                }).catch(err => {
+                    console.log("Audio play blocked by browser. User interaction needed first.", err);
+                    alert("Audio playback was blocked. Please click again to activate standard ambient tracks.");
+                });
+            } else {
+                audio.pause();
+                wave.classList.remove('playing');
+                icon.classList.remove('fa-pause');
+                icon.classList.add('fa-play');
+            }
+        }
+
+        // 13. Form Submission handler
+        function handleInquirySubmit(form) {
+            alert('Your Inquiry has been compiled with our custom budget calculator. We have dispatched a simulated inquiry payload. Garv Singhania will contact you in 48 hours!');
+            form.reset();
+            calculateScope();
+        }
+    </script>
+</body>
+</html>
